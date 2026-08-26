@@ -33,22 +33,24 @@ document.addEventListener('DOMContentLoaded', () => {
   // التبديل بين المواد لعرض المدرسين
   const subjectBtns = document.querySelectorAll('.subject-btn');
   subjectBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
       const parentSection = btn.closest('.level-section');
-      
-      // لإزالة التحديد عن أزرار المواد الأخرى بنفس المرحلة
+
+      // إزالة التحديد والتنسيقات النشطة من بقية الأزرار
       parentSection.querySelectorAll('.subject-btn').forEach(b => {
         b.classList.remove('bg-gold', 'text-dark', 'scale-105');
         b.classList.add('bg-primary/40', 'text-gray-200');
       });
 
+      // تطبيق التنسيق الذهبي النشط للزر المضغوط
       btn.classList.remove('bg-primary/40', 'text-gray-200');
       btn.classList.add('bg-gold', 'text-dark', 'scale-105');
 
-      // إخفاء كل قوائم المدرسين في هذه المرحلة
-      parentSection.querySelectorAll('.teachers-list').forEach(list => list.classList.add('hidden'));
+      // إلغاء كتمان إشارة الـ focus على الموبايل لكي لا يثبت اللون الأخضر
+      btn.blur();
 
-      // إظهار المدرسين للمادة المحددة
+      // إخفاء كل قوائم المدرسين وإظهار القائمة المطلوبة
+      parentSection.querySelectorAll('.teachers-list').forEach(list => list.classList.add('hidden'));
       const targetTeacherList = document.getElementById(btn.dataset.target);
       if (targetTeacherList) {
         targetTeacherList.classList.remove('hidden');
@@ -59,12 +61,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // إغلاق النافذة المنبثقة للسيرة الذاتية
   const bioModal = document.getElementById('bio-modal');
   const closeModalBtn = document.getElementById('close-modal-btn');
-  
+
   if (closeModalBtn && bioModal) {
     closeModalBtn.addEventListener('click', () => {
       bioModal.classList.add('hidden');
     });
-    
+
     // إغلاق عند النقر خارج المحتوى
     bioModal.addEventListener('click', (e) => {
       if (e.target === bioModal) {

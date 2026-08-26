@@ -17,102 +17,6 @@
       }
 
     }
-    document.addEventListener('DOMContentLoaded', function () {
-
-      // 1. تشغيل قائمة الجوال (القائمة المنسدلة)
-      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      if (mobileMenuBtn && mobileMenu) {
-        mobileMenuBtn.addEventListener('click', () => {
-          mobileMenu.classList.toggle('hidden');
-        });
-      }
-
-      // 2. التبديل بين الأقسام الرئيسية (التدريسي، الإداري، المهنيون)
-      const levelBtns = document.querySelectorAll('.level-btn');
-      const levelSections = document.querySelectorAll('.level-section');
-
-      levelBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          // إزالة التنسيق النشط من جميع أزرار الأقسام
-          levelBtns.forEach(b => {
-            b.classList.remove('bg-gold', 'text-dark');
-            b.classList.add('bg-primary/50', 'text-white');
-          });
-          // إضافة التنسيق النشط للزر المضغوط
-          btn.classList.remove('bg-primary/50', 'text-white');
-          btn.classList.add('bg-gold', 'text-dark');
-
-          // إخفاء جميع الأقسام
-          levelSections.forEach(sec => sec.classList.add('hidden'));
-
-          // إظهار القسم المطلوب
-          const targetId = btn.getAttribute('data-target');
-          const targetSec = document.getElementById(targetId);
-          if (targetSec) targetSec.classList.remove('hidden');
-        });
-      });
-
-      // 3. التبديل بين المواد داخل كل قسم
-      const subjectBtns = document.querySelectorAll('.subject-btn');
-
-      subjectBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          // تحديد القسم الأب الذي يحتوي على الزر لعدم التأثير على الأقسام الأخرى
-          const parentSection = btn.closest('.level-section');
-
-          // إزالة التنسيق النشط من أزرار المواد داخل هذا القسم فقط
-          const sectionBtns = parentSection.querySelectorAll('.subject-btn');
-          sectionBtns.forEach(b => {
-            b.classList.remove('bg-gold', 'text-dark');
-            b.classList.add('bg-primary/40', 'text-gray-200');
-          });
-
-          // إضافة التنسيق النشط للزر المضغوط
-          btn.classList.remove('bg-primary/40', 'text-gray-200');
-          btn.classList.add('bg-gold', 'text-dark');
-
-          // إخفاء جميع قوائم المدرسين داخل هذا القسم فقط
-          const sectionLists = parentSection.querySelectorAll('.teachers-list');
-          sectionLists.forEach(list => list.classList.add('hidden'));
-
-          // إظهار القائمة المطلوبة
-          const targetId = btn.getAttribute('data-target');
-          const targetList = document.getElementById(targetId);
-          if (targetList) targetList.classList.remove('hidden');
-        });
-      });
-
-      // 4. إدارة النافذة المنبثقة (السيرة الذاتية)
-      const bioModal = document.getElementById('bio-modal');
-      const closeModalBtn = document.getElementById('close-modal-btn');
-
-      // جعل دالة showBio متاحة عالمياً ليتمكن HTML من الوصول إليها
-      window.showBio = function (name, subject, bio, exp, cert) {
-        document.getElementById('modal-teacher-name').textContent = name;
-        document.getElementById('modal-teacher-subject').textContent = subject;
-        document.getElementById('modal-teacher-bio').textContent = bio;
-        document.getElementById('modal-teacher-exp').textContent = exp;
-        document.getElementById('modal-teacher-cert').textContent = cert;
-
-        bioModal.classList.remove('hidden');
-      };
-
-      // إغلاق النافذة المنبثقة عند الضغط على زر X
-      if (closeModalBtn) {
-        closeModalBtn.addEventListener('click', () => {
-          bioModal.classList.add('hidden');
-        });
-      }
-
-      // إغلاق النافذة المنبثقة عند الضغط في أي مكان خارجها
-      window.addEventListener('click', (e) => {
-        if (e.target === bioModal) {
-          bioModal.classList.add('hidden');
-        }
-      });
-
-    });
   </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -124,10 +28,13 @@
       <div class="flex items-center gap-4">
         <img src="logo.jpg" alt="شعار مدرسة المتفوقين" class="h-20 w-auto object-contain"
           onerror="this.src='https://via.placeholder.com/150x80/0F5F58/FFFFFF?text=Logo'">
-        <div class="hidden lg:block">
-          <h1 class="text-primary font-bold text-xl">مدرسة المتفوقين الأولى باللاذقية</h1>
-          <h2 class="text-gray-500 font-english text-xs uppercase tracking-wider">The First School for Outstanding
-            Students</h2>
+        <div>
+          <h1 class="text-primary font-bold text-sm sm:text-base lg:text-xl leading-tight">
+            مدرسة المتفوقين الأولى باللاذقية
+          </h1>
+          <h2 class="hidden sm:block text-gray-500 font-english text-[10px] lg:text-xs uppercase tracking-wider">
+            The First School for Outstanding Students
+          </h2>
         </div>
       </div>
       <nav class="hidden xl:flex items-center gap-5 text-sm font-bold text-dark">
@@ -136,7 +43,6 @@
         <a href="teachers.html" class="text-primary font-extrabold border-b-2 border-primary">الكادر التدريسي</a>
         <a href="activities.html" class="hover:text-secondary transition-colors">النشاطات</a>
         <a href="volunteer.html" class="hover:text-secondary transition-colors">الفريق التطوعي</a>
-
         <a href="achievements.html" class="hover:text-secondary transition-colors">الإنجازات</a>
         <a href="contact.html" class="hover:text-secondary transition-colors">تواصل معنا</a>
       </nav>
@@ -152,7 +58,7 @@
           class="block py-2 border-b border-gray-50 hover:text-secondary transition-colors">الرئيسية</a>
         <a href="about.html" class="block py-2 border-b border-gray-50 hover:text-secondary transition-colors">عن
           المدرسة</a>
-        <a href="teachers.html" class="block py-2 border-b border-gray-50 text-primary font-extrabold">الكادر
+        <a href="teachers.html" class="text-secondary border-b-2 border-secondary pb-1">الكادر
           التدريسي</a>
         <a href="activities.html"
           class="block py-2 border-b border-gray-50 hover:text-secondary transition-colors">النشاطات</a>
@@ -253,43 +159,43 @@
       <!-- أزرار المواد -->
       <div class="flex flex-wrap gap-3 mb-8">
         <button data-target="teach-0"
-          class="subject-btn bg-gold text-dark px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">التربية
+          class="subject-btn bg-gold text-dark md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">التربية
           الدينية الإسلامية</button>
         <button data-target="teach-1"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">اللغة
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">اللغة
           العربية</button>
         <button data-target="teach-2"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الجغرافيا</button>
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الجغرافيا</button>
         <button data-target="teach-3"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">التاريخ</button>
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">التاريخ</button>
         <button data-target="teach-4"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">التربية
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">التربية
           القومية</button>
         <button data-target="teach-5"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">اللغة
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">اللغة
           الإنجليزية</button>
         <button data-target="teach-6"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">اللغة
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">اللغة
           الفرنسية</button>
         <button data-target="teach-7"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الرياضيات</button>
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الرياضيات</button>
         <button data-target="teach-8"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الفيزياء
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الفيزياء
           والكيمياء</button>
         <button data-target="teach-9"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">المعلوماتية</button>
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">المعلوماتية</button>
         <button data-target="teach-10"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">العلوم</button>
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">العلوم</button>
         <button data-target="teach-11"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الفنون</button>
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الفنون</button>
         <button data-target="teach-12"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">التربية
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">التربية
           الرياضية</button>
         <button data-target="teach-13"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">اللغة
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">اللغة
           الروسية</button>
         <button data-target="teach-14"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">التربية
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">التربية
           الدينية المسيحية</button>
       </div>
 
@@ -1054,29 +960,29 @@
       <!-- أزرار الأعمال الإدارية -->
       <div class="flex flex-wrap gap-3 mb-8">
         <button data-target="admin-0"
-          class="subject-btn bg-gold text-dark px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الإدارة</button>
+          class="subject-btn bg-gold text-dark md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الإدارة</button>
         <button data-target="admin-1"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">أمانة
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">أمانة
           السر</button>
         <button data-target="admin-2"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الأنشطة
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الأنشطة
           اللاصفية</button>
         <button data-target="admin-3"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الإرشاد
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الإرشاد
           النفسي</button>
         <button data-target="admin-4"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">أمانة
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">أمانة
           سر الحاسوب</button>
         <button data-target="admin-5"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">أمانة
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">أمانة
           المكتبة</button>
         <button data-target="admin-6"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">معاون
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">معاون
           أمين المكتبة</button>
         <button data-target="admin-7"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">التوجيه</button>
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">التوجيه</button>
         <button data-target="admin-8"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الإرشاد</button>
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الإرشاد</button>
       </div>
 
       <!-- قائمة الإداريين لكل عمل -->
@@ -1334,9 +1240,9 @@
       <!-- أزرار الفئات -->
       <div class="flex flex-wrap gap-3 mb-8">
         <button data-target="prof-0"
-          class="subject-btn bg-gold text-dark px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">المستخدمون</button>
+          class="subject-btn bg-gold text-dark md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">المستخدمون</button>
         <button data-target="prof-1"
-          class="subject-btn bg-primary/40 text-gray-200 hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الحراس</button>
+          class="subject-btn bg-primary/40 text-gray-200 md:hover:bg-primary px-5 py-2.5 rounded-lg font-bold text-sm shadow transition">الحراس</button>
       </div>
 
       <!-- قائمة كل فئة -->
